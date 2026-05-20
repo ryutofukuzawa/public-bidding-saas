@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>公共入札の応募件数を10倍に。AI入札パッケージ | BidSkill（仮）</title>
+<meta name="description" content="自社の強み（許認可・実績・地域）を一度登録するだけ。AIが勝てる案件だけを毎日抽出し、応札書類のドラフトをワンタップで生成。建設会社の入札業務を爆速化するパッケージ型SaaS。" />
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:#1a2433;line-height:1.7;background:#fff}
+  .container{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* Header */
+  header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #eef0f4;z-index:100}
+  .hdr{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;font-size:20px;color:#0a2540;letter-spacing:-.02em}
+  .logo span{color:#ff6b35}
+  .nav{display:flex;gap:28px;align-items:center}
+  .nav a{color:#3c4a5e;text-decoration:none;font-size:14px;font-weight:500}
+  .nav a:hover{color:#0a2540}
+  .btn{display:inline-block;padding:12px 22px;background:#ff6b35;color:#fff;border-radius:8px;font-weight:700;text-decoration:none;font-size:14px;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(255,107,53,.3)}
+  .btn-large{padding:18px 36px;font-size:16px}
+  .btn-outline{background:transparent;color:#0a2540;border:2px solid #0a2540}
+  .btn-outline:hover{background:#0a2540;color:#fff;box-shadow:none}
+
+  /* Hero */
+  .hero{padding:80px 0 100px;background:linear-gradient(135deg,#0a2540 0%,#143a5f 100%);color:#fff;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;top:-100px;right:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(255,107,53,.2) 0%,transparent 70%);}
+  .hero-inner{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .badge{display:inline-block;padding:6px 14px;background:rgba(255,107,53,.15);color:#ffb495;border:1px solid rgba(255,107,53,.4);border-radius:999px;font-size:13px;font-weight:600;margin-bottom:20px}
+  h1{font-size:46px;line-height:1.25;font-weight:900;letter-spacing:-.02em;margin-bottom:24px}
+  h1 em{color:#ff8a5c;font-style:normal}
+  .hero-sub{font-size:18px;color:#c2cdd9;margin-bottom:32px;line-height:1.8}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-top:48px;padding-top:32px;border-top:1px solid rgba(255,255,255,.1)}
+  .stat-num{font-size:32px;font-weight:800;color:#ff8a5c}
+  .stat-label{font-size:13px;color:#9aa8b8;margin-top:4px}
+  .hero-visual{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:28px;backdrop-filter:blur(10px)}
+  .mock-row{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:rgba(255,255,255,.04);border-radius:8px;margin-bottom:10px;border-left:3px solid #ff6b35}
+  .mock-row.match{border-left-color:#4ade80}
+  .mock-row.match2{border-left-color:#fbbf24}
+  .mock-title{font-size:13px;color:#e5ecf2;font-weight:500}
+  .mock-meta{font-size:11px;color:#7e8a99;margin-top:2px}
+  .mock-score{padding:4px 10px;background:rgba(74,222,128,.2);color:#4ade80;border-radius:4px;font-size:12px;font-weight:700}
+  .mock-score.mid{background:rgba(251,191,36,.2);color:#fbbf24}
+  .mock-score.low{background:rgba(248,113,113,.2);color:#f87171}
+
+  /* Section common */
+  section{padding:96px 0}
+  .section-tag{display:inline-block;color:#ff6b35;font-weight:700;font-size:14px;letter-spacing:.05em;margin-bottom:12px}
+  h2{font-size:36px;line-height:1.3;font-weight:800;letter-spacing:-.01em;margin-bottom:20px;color:#0a2540}
+  .section-sub{font-size:17px;color:#5a6b80;margin-bottom:56px;max-width:680px}
+
+  /* Pain section */
+  .pain{background:#f7f9fc}
+  .pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .pain-card{background:#fff;padding:32px 28px;border-radius:14px;border:1px solid #eef0f4}
+  .pain-icon{width:48px;height:48px;background:#fff3ed;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px}
+  .pain-card h3{font-size:18px;font-weight:700;margin-bottom:10px;color:#0a2540}
+  .pain-card p{font-size:14px;color:#5a6b80}
+
+  /* Solution */
+  .solution-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .sol-card{padding:32px 28px;border:2px solid #eef0f4;border-radius:14px;transition:border-color .2s,transform .2s}
+  .sol-card:hover{border-color:#ff6b35;transform:translateY(-4px)}
+  .sol-num{font-size:14px;color:#ff6b35;font-weight:800;letter-spacing:.05em;margin-bottom:12px}
+  .sol-card h3{font-size:20px;font-weight:800;margin-bottom:14px;color:#0a2540}
+  .sol-card p{font-size:14px;color:#5a6b80;line-height:1.8}
+
+  /* Flow */
+  .flow{background:#0a2540;color:#fff}
+  .flow h2{color:#fff}
+  .flow .section-sub{color:#a3b1c2}
+  .flow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+  .flow-step{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:28px 24px}
+  .flow-num{display:inline-block;width:36px;height:36px;background:#ff6b35;border-radius:50%;text-align:center;line-height:36px;font-weight:800;font-size:16px;margin-bottom:14px}
+  .flow-step h4{font-size:16px;font-weight:700;margin-bottom:10px;color:#fff}
+  .flow-step p{font-size:13px;color:#a3b1c2;line-height:1.7}
+
+  /* Compare */
+  .compare-table{width:100%;border-collapse:collapse;margin-top:24px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 0 #eef0f4,0 4px 24px rgba(10,37,64,.04)}
+  .compare-table th,.compare-table td{padding:18px 20px;text-align:left;border-bottom:1px solid #eef0f4;font-size:14px}
+  .compare-table th{background:#0a2540;color:#fff;font-weight:600;font-size:13px}
+  .compare-table th.highlight{background:#ff6b35}
+  .compare-table td.highlight{background:#fff8f3;font-weight:700;color:#0a2540}
+  .check{color:#10b981;font-weight:700}
+  .cross{color:#cbd1da}
+
+  /* Price */
+  .price{background:#f7f9fc}
+  .price-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;max-width:880px;margin:0 auto}
+  .price-card{background:#fff;border-radius:16px;padding:40px 36px;border:2px solid #eef0f4;position:relative}
+  .price-card.featured{border-color:#ff6b35;box-shadow:0 12px 40px rgba(255,107,53,.15)}
+  .price-badge{position:absolute;top:-12px;right:24px;background:#ff6b35;color:#fff;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700}
+  .price-name{font-size:14px;font-weight:700;color:#5a6b80;letter-spacing:.05em;margin-bottom:8px}
+  .price-amount{font-size:38px;font-weight:900;color:#0a2540;letter-spacing:-.02em}
+  .price-amount small{font-size:14px;color:#7e8a99;font-weight:500;margin-left:6px}
+  .price-list{margin-top:24px;list-style:none}
+  .price-list li{padding:10px 0;font-size:14px;color:#3c4a5e;border-bottom:1px dashed #eef0f4;padding-left:24px;position:relative}
+  .price-list li::before{content:"✓";color:#10b981;font-weight:700;position:absolute;left:0}
+
+  /* FAQ */
+  .faq-item{border-bottom:1px solid #eef0f4;padding:20px 0}
+  .faq-q{font-weight:700;color:#0a2540;font-size:16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+  .faq-q::after{content:"+";color:#ff6b35;font-size:24px;font-weight:300}
+  .faq-item.open .faq-q::after{content:"−"}
+  .faq-a{margin-top:12px;color:#5a6b80;font-size:14px;display:none;line-height:1.9}
+  .faq-item.open .faq-a{display:block}
+
+  /* CTA bottom */
+  .cta-final{background:linear-gradient(135deg,#ff6b35 0%,#ff8a5c 100%);color:#fff;text-align:center;padding:96px 0}
+  .cta-final h2{color:#fff;font-size:36px;margin-bottom:18px}
+  .cta-final p{font-size:17px;margin-bottom:36px;color:rgba(255,255,255,.95)}
+  .cta-final .btn{background:#fff;color:#ff6b35}
+  .cta-final .btn:hover{box-shadow:0 8px 24px rgba(0,0,0,.2)}
+
+  /* Footer */
+  footer{background:#0a2540;color:#9aa8b8;padding:40px 0;text-align:center;font-size:13px}
+  footer a{color:#c2cdd9;text-decoration:none;margin:0 10px}
+
+  /* Responsive */
+  @media(max-width:820px){
+    .hero-inner{grid-template-columns:1fr;gap:40px}
+    h1{font-size:32px}
+    h2{font-size:26px}
+    .hero{padding:60px 0 80px}
+    section{padding:64px 0}
+    .pain-grid,.solution-grid,.flow-grid,.price-grid{grid-template-columns:1fr}
+    .hero-stats{grid-template-columns:1fr 1fr}
+    .nav{display:none}
+    .compare-table{font-size:12px}
+    .compare-table th,.compare-table td{padding:12px 10px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container hdr">
+    <div class="logo">Bid<span>Skill</span></div>
+    <nav class="nav">
+      <a href="#problem">課題</a>
+      <a href="#solution">機能</a>
+      <a href="#flow">仕組み</a>
+      <a href="#price">料金</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="btn">無料相談する</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <span class="badge">建設会社向け / AI入札パッケージ</span>
+      <h1>公共入札の応募件数を、<br><em>10倍</em>に。</h1>
+      <p class="hero-sub">毎日100件以上出る公示の中から、自社が「勝てる案件」だけをAIが自動抽出。応札書類のドラフトはワンタップで生成。入札担当者が3人分働く仕組みを、貴社専用に構築します。</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-large">無料デモを依頼する</a>
+        <a href="#solution" class="btn btn-large btn-outline" style="color:#fff;border-color:#fff">機能を見る</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">1/10</div><div class="stat-label">案件選定の時間</div></div>
+        <div><div class="stat-num">3時間→5分</div><div class="stat-label">書類作成時間</div></div>
+        <div><div class="stat-num">300万〜</div><div class="stat-label">買い切り型</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div style="font-size:12px;color:#9aa8b8;margin-bottom:14px;font-weight:600">▌ 本日の適合案件</div>
+      <div class="mock-row match">
+        <div>
+          <div class="mock-title">○○市庁舎 空調設備改修工事</div>
+          <div class="mock-meta">予定価格 ¥48,000,000 / 締切 5月28日</div>
+        </div>
+        <div class="mock-score">92点</div>
+      </div>
+      <div class="mock-row match">
+        <div>
+          <div class="mock-title">△△県立病院 受変電設備更新</div>
+          <div class="mock-meta">予定価格 ¥32,000,000 / 締切 6月2日</div>
+        </div>
+        <div class="mock-score">88点</div>
+      </div>
+      <div class="mock-row match2">
+        <div>
+          <div class="mock-title">□□市 学校給食センター改築</div>
+          <div class="mock-meta">予定価格 ¥120,000,000 / 締切 6月5日</div>
+        </div>
+        <div class="mock-score mid">71点</div>
+      </div>
+      <div class="mock-row">
+        <div>
+          <div class="mock-title">◇◇市 道路維持補修工事</div>
+          <div class="mock-meta">予定価格 ¥8,500,000 / 締切 5月25日</div>
+        </div>
+        <div class="mock-score low">42点</div>
+      </div>
+      <div style="font-size:11px;color:#7e8a99;margin-top:14px;text-align:right">適合度スコアは自社実績と案件要件から自動算出</div>
+    </div>
+  </div>
+</section>
+
+<section id="problem" class="pain">
+  <div class="container">
+    <span class="section-tag">こんな悩みありませんか？</span>
+    <h2>NJSSで案件を眺めるだけで、<br>一日が終わっていませんか。</h2>
+    <p class="section-sub">公共調達市場は年間100万件・25兆円規模。しかし、その中から自社が勝てる案件を見つけ、書類を準備するのは、ほぼ職人技です。</p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-icon">📋</div>
+        <h3>毎日大量の案件チェック</h3>
+        <p>NJSSや各自治体のサイトを巡回するだけで毎日2〜3時間。「自社で取れる案件か」の判断は属人化し、見落としも頻発。</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">📄</div>
+        <h3>仕様書PDFの読み込み地獄</h3>
+        <p>1案件あたり数十ページの公募要領。必要書類、技術者要件、提出方法を都度確認。応札判断までに半日かかる。</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">⏰</div>
+        <h3>書類作成で疲弊する担当者</h3>
+        <p>参加表明書、技術提案書、見積書をゼロから組み立て。過去案件の流用も手作業。1人で月10件さばくのが限界。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="solution">
+  <div class="container">
+    <span class="section-tag">SOLUTION</span>
+    <h2>自社の強みをAIに教え込み、<br>勝てる案件だけを自動で取りに行く。</h2>
+    <p class="section-sub">BidSkillは「自社のケイパビリティを学習する」AI入札プラットフォーム。一度登録すれば、毎朝あなた専用に絞られた案件だけが届きます。</p>
+    <div class="solution-grid">
+      <div class="sol-card">
+        <div class="sol-num">FEATURE 01</div>
+        <h3>自社特化のskills学習</h3>
+        <p>許認可・経審・実績・地域・得意分野を一度登録。AIが「貴社の強み」を学習し、汎用ツールでは到達できない精度で適合案件を抽出します。</p>
+      </div>
+      <div class="sol-card">
+        <div class="sol-num">FEATURE 02</div>
+        <h3>適合度スコアで自動仕分け</h3>
+        <p>毎朝の公示を「◎要応札 / ○検討 / △要件不足 / ×不適合」に自動分類。ノイズが消え、決裁すべき案件だけがダッシュボードに残ります。</p>
+      </div>
+      <div class="sol-card">
+        <div class="sol-num">FEATURE 03</div>
+        <h3>仕様書PDFを瞬時に要約</h3>
+        <p>数十ページの公募要領を、必要書類リスト・締切・技術者要件・提出方法まで自動構造化。読み込み3時間が3分に短縮されます。</p>
+      </div>
+      <div class="sol-card">
+        <div class="sol-num">FEATURE 04</div>
+        <h3>書類ドラフトをワンタップ生成</h3>
+        <p>参加表明書、技術提案書、見積書のドラフトを、過去の自社実績を踏まえて自動生成。あとは内容確認と微修正だけ。</p>
+      </div>
+      <div class="sol-card">
+        <div class="sol-num">FEATURE 05</div>
+        <h3>締切・パイプライン管理</h3>
+        <p>応札中の案件、検討中の案件、過去の応札履歴を一元管理。締切リマインドと進捗ステータスで、抜け漏れゼロを実現。</p>
+      </div>
+      <div class="sol-card">
+        <div class="sol-num">FEATURE 06</div>
+        <h3>貴社専用パッケージ</h3>
+        <p>共有SaaSではなく、貴社専用に構築するパッケージ型。データは外部に流出せず、業種特化のカスタマイズも自由自在。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flow" class="flow">
+  <div class="container">
+    <span class="section-tag" style="color:#ff8a5c">HOW IT WORKS</span>
+    <h2>導入から運用まで、シンプル4ステップ。</h2>
+    <p class="section-sub">最短3ヶ月で稼働開始。導入後は、毎朝の通知を受け取って、応札判断と最終送信だけが貴社の作業。</p>
+    <div class="flow-grid">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <h4>初回ヒアリング</h4>
+        <p>許認可、経審、過去実績、得意分野、地域などをヒアリングして構造化。1〜2週間で完了します。</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <h4>パッケージ構築</h4>
+        <p>貴社専用にケイパビリティDB、案件マッチングロジック、書類ドラフトテンプレを構築。約3ヶ月で納品。</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <h4>毎朝の自動配信</h4>
+        <p>適合スコア付きで案件一覧をダッシュボードに自動配信。経営者・担当者がワンタップで応札判断。</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <h4>書類生成と送信</h4>
+        <p>ボタンひとつで書類ドラフト生成。内容を確認し、貴社の電子証明書で最終送信して応札完了。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="container">
+    <span class="section-tag">COMPARISON</span>
+    <h2>既存サービスでは届かない<br>「自動応札の手前」まで。</h2>
+    <p class="section-sub">NJSSは情報、行政書士は人力。BidSkillは「貴社の強み」を学習し、案件選定から書類ドラフトまでを自社内で完結させます。</p>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>機能</th>
+          <th class="highlight">BidSkill</th>
+          <th>NJSS等の<br>情報提供SaaS</th>
+          <th>行政書士・<br>入札コンサル</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>案件情報の自動収集</td><td class="highlight"><span class="check">◎ 自動</span></td><td><span class="check">○ 自動</span></td><td><span class="cross">△ 手動</span></td></tr>
+        <tr><td>自社専用の適合度スコアリング</td><td class="highlight"><span class="check">◎ AI自動</span></td><td><span class="cross">× なし</span></td><td><span class="cross">△ 担当者依存</span></td></tr>
+        <tr><td>仕様書PDFの自動構造化</td><td class="highlight"><span class="check">◎ 自動</span></td><td><span class="cross">△ 一部要約</span></td><td><span class="cross">× 手動</span></td></tr>
+        <tr><td>書類ドラフト自動生成</td><td class="highlight"><span class="check">◎ ワンタップ</span></td><td><span class="cross">× なし</span></td><td><span class="check">○ 人力</span></td></tr>
+        <tr><td>過去実績の学習・流用</td><td class="highlight"><span class="check">◎ 自動RAG</span></td><td><span class="cross">× なし</span></td><td><span class="cross">△ 担当者依存</span></td></tr>
+        <tr><td>料金体系</td><td class="highlight">買い切り型</td><td>月額課金</td><td>1案件ごと従量</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="price" class="price">
+  <div class="container">
+    <span class="section-tag">PRICING</span>
+    <h2 style="text-align:center">買い切り型パッケージ。月額不要。</h2>
+    <p class="section-sub" style="text-align:center;margin-left:auto;margin-right:auto">月々のSaaS課金に悩まされない、買い切り型のパッケージ販売です。導入後の追加対応も明朗会計。</p>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="price-name">STANDARD</div>
+        <div class="price-amount">¥300万〜<small>（買い切り）</small></div>
+        <ul class="price-list">
+          <li>ケイパビリティDB構築</li>
+          <li>主要5自治体＋GEPSの案件収集</li>
+          <li>適合度スコアリング</li>
+          <li>仕様書PDF自動解析</li>
+          <li>書類ドラフト生成（3種類）</li>
+          <li>ダッシュボード一式</li>
+          <li>初期導入サポート</li>
+        </ul>
+      </div>
+      <div class="price-card featured">
+        <div class="price-badge">RECOMMENDED</div>
+        <div class="price-name">PREMIUM</div>
+        <div class="price-amount">¥500万〜<small>（買い切り）</small></div>
+        <ul class="price-list">
+          <li>STANDARD全機能</li>
+          <li>自治体カバレッジ拡張（10自治体）</li>
+          <li>過去応札書類のRAG強化</li>
+          <li>勝率分析ダッシュボード</li>
+          <li>業種別カスタマイズ</li>
+          <li>3ヶ月間のオンサイト伴走サポート</li>
+        </ul>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:32px;color:#7e8a99;font-size:13px">機能追加・カスタマイズは別途見積（50万円〜）。納品後30日間は軽微なバグ修正を無償対応。</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container" style="max-width:840px">
+    <span class="section-tag">FAQ</span>
+    <h2>よくあるご質問</h2>
+    <div style="margin-top:32px">
+      <div class="faq-item">
+        <div class="faq-q">電子入札システムへの送信まで完全自動ですか？</div>
+        <div class="faq-a">いいえ。最終送信は、貴社の電子証明書（ICカード）を用いて貴社にて行っていただきます。これは電子入札の利用規約および法令を遵守するための設計です。BidSkillが自動化するのは「応札判断・書類準備までの全工程」です。これだけで業務時間の8〜9割が削減されます。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">AIが書いた書類で本当に落札できますか？</div>
+        <div class="faq-a">BidSkillは「書類作成の効率化」と「貴社が勝てる案件への集中」を実現するツールです。落札の最終的な要因は価格・実績・技術提案の総合力であり、ツール単独で落札を保証するものではありません。ただし応札数が増えれば、当然落札の機会も増えます。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">対象自治体はどこですか？</div>
+        <div class="faq-a">STANDARDプランでは政府電子調達（GEPS）に加え、貴社の主要営業エリアの5自治体に対応します。PREMIUMでは10自治体まで拡張可能。追加カバレッジは別途見積でご相談ください。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">建設業以外でも導入できますか？</div>
+        <div class="faq-a">現在は建設業（建築・土木・管・電気）向けに最適化しています。IT・役務・物品の業種は、別パッケージとして個別開発でご提供可能です。お問い合わせください。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">納期はどのくらいですか？</div>
+        <div class="faq-a">ご契約から納品まで約3ヶ月（12週間）が標準スケジュールです。要件次第で短縮・延長があります。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">導入後の保守費用はかかりますか？</div>
+        <div class="faq-a">買い切り型のため、月額の保守費用は基本不要です。納品後30日間は軽微な不具合修正を無償対応。それ以降の機能追加・自治体追加は別途見積（50万円〜）となります。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="cta-final">
+  <div class="container">
+    <h2>まずは30分の無料デモから。</h2>
+    <p>貴社の業務に本当にフィットするか、実際の画面でご確認ください。<br>初回ヒアリングは無料、押し売りは一切ありません。</p>
+    <a href="mailto:contact@example.com" class="btn btn-large">無料デモを依頼する</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="logo" style="color:#fff;margin-bottom:16px">Bid<span style="color:#ff8a5c">Skill</span></div>
+    <div>
+      <a href="#">運営会社</a> ・
+      <a href="#">プライバシーポリシー</a> ・
+      <a href="#">特定商取引法に基づく表記</a> ・
+      <a href="#contact">お問い合わせ</a>
+    </div>
+    <div style="margin-top:24px;font-size:12px;color:#5a6b80">© 2026 BidSkill. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    item.querySelector('.faq-q').addEventListener('click',()=>item.classList.toggle('open'));
+  });
+</script>
+
+</body>
+</html>
